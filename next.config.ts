@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   // Pin the workspace root — a stray lockfile in the home dir otherwise
   // confuses Next's root inference and file tracing on deploy.
   outputFileTracingRoot: process.cwd(),
+  // The app has no next/image. Off means /_next/image answers 404, which keeps the
+  // image resizer and its known holes out of reach.
+  images: { unoptimized: true },
+  // Only the Dockerfile sets this. Vercel builds as it always did.
+  output: process.env.STANDALONE ? "standalone" : undefined,
 };
 
 // Sentry wraps the build to upload source maps (when SENTRY_AUTH_TOKEN is set)

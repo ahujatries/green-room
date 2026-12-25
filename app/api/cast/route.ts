@@ -10,9 +10,10 @@
 // Response: { characters: Character[], logline: string }
 //           { error: string }  — 4xx/5xx
 //
-// Routed through the Vercel AI Gateway (OIDC in prod), same as the other routes.
+// Uses the same model as the chat (lib/llm.ts).
 
 import { generateText } from "ai";
+import { chatModel } from "@/lib/llm";
 import type { Character, Facet } from "@/lib/characters";
 
 export const maxDuration = 45;
@@ -200,7 +201,7 @@ CRITICAL: ground everything ONLY in the provided pages. If the page hasn't decid
   let parsed: unknown = null;
   try {
     const { text: out } = await generateText({
-      model: process.env.CHAT_MODEL ?? "anthropic/claude-sonnet-4.6",
+      model: chatModel(),
       system,
       prompt: `TITLE: ${title}\n\nPAGES:\n${excerpt}`,
       temperature: 0.4,
