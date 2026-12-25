@@ -1,0 +1,20 @@
+# Only what the build needs. A new file is left out until it is named here, so a
+# settings file can never end up in the image by accident.
+*
+!app
+!components
+!lib
+!public
+!instrumentation.ts
+!instrumentation-client.ts
+!middleware.ts
+!next.config.ts
+!package.json
+!package-lock.json
+!postcss.config.mjs
+!sentry.edge.config.ts
+!sentry.server.config.ts
+!start.mjs
+!tsconfig.json
+**/.DS_Store
+**/.env*
